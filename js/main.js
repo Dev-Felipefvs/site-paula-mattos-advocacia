@@ -25,10 +25,6 @@ const boxes = [...document.querySelectorAll('#lista input[type=checkbox]')];
 const listLinks = document.querySelectorAll('[data-wa="lista"]');
 const nEl = document.getElementById('tally-n');
 const tEl = document.getElementById('tally-t');
-const bar = document.getElementById('bar');
-const barT = document.getElementById('bar-t');
-const sit = document.getElementById('situacoes');
-let sitVisible = false;
 
 function updateList() {
   const picked = boxes.filter((b) => b.checked).map((b) => b.value);
@@ -36,7 +32,6 @@ function updateList() {
   const label = n === 0 ? 'nenhuma situação marcada' : n === 1 ? 'situação marcada' : 'situações marcadas';
   nEl.textContent = n;
   tEl.textContent = label;
-  barT.textContent = `${n} ${label}`;
   nEl.classList.remove('bump'); void nEl.offsetWidth; if (n) nEl.classList.add('bump');
   setTimeout(() => nEl.classList.remove('bump'), 300);
 
@@ -44,20 +39,11 @@ function updateList() {
     ? `Olá, Paula! Vim pelo seu site. O que está acontecendo:\n${picked.map((p) => '• ' + p).join('\n')}\n\nPodemos conversar?`
     : MSG.hero;
   listLinks.forEach((a) => { a.href = waLink(text); });
-  syncBar();
-}
-function syncBar() {
-  const n = boxes.some((b) => b.checked);
-  const on = n && sitVisible;
-  bar.classList.toggle('is-on', on);
-  bar.setAttribute('aria-hidden', String(!on));
-  bar.querySelector('a').tabIndex = on ? 0 : -1;
-  document.body.classList.toggle('has-bar', on && getComputedStyle(bar).display !== 'none');
 }
 boxes.forEach((b) => b.addEventListener('change', updateList));
 updateList();
 
-// Topo, botão flutuante e barra
+// Topo e botão flutuante
 const topBar = document.querySelector('.top');
 const float = document.querySelector('.float');
 const hero = document.querySelector('.hero');
@@ -65,7 +51,6 @@ if ('IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => {
     float.classList.toggle('is-on', !e.isIntersecting);
   }, { threshold: 0.05 }).observe(hero);
-  new IntersectionObserver(([e]) => { sitVisible = e.isIntersecting; syncBar(); }, { threshold: 0 }).observe(sit);
 
   // Revelação discreta das seções
   const rv = document.querySelectorAll('.h2, .lead, .list fieldset, .story__fig, .quote, .story__cols, .steps li, .docs, .areas__list > div, .facts, .place__map, .faq__list, .end__t');
