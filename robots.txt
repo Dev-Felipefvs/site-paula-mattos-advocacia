@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://dev-felipefvs.github.io/site-paula-mattos-advocacia/sitemap.xml
+Sitemap: https://araujomattosadvocacia.com.br/sitemap.xml
